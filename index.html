@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pixel Pal Trainer Academy</title>
-<meta name="claude:search" content="A kids' guide to playing Pixel Pal, a round touch-screen virtual pet device. Real screenshots from the device show how to feed, play with, bathe and put the pet to sleep, how the swipe pages work, how to play all twenty minigames, and how battles, eggs and evolution work. It has a tap-to-explore device simulator and a short trainer quiz. A trainer handbook for a pocket virtual pet.">
+<meta name="claude:search" content="A kids' guide to playing Pixel Pal, a touch-screen virtual pet device with a round 1.75-inch or a square 1.8-inch screen; a switch at the top picks which one. Real screenshots from the device show how to feed, play with, bathe and put the pet to sleep, how the swipe pages work, how to play all twenty minigames, and how battles, eggs and evolution work. It has a tap-to-explore device simulator and a short trainer quiz. A trainer handbook for a pocket virtual pet.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
@@ -58,6 +58,23 @@ nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,t
 .device img{width:100%;height:100%;border-radius:50%;background:#000}
 .device::after{content:"";position:absolute;right:-2.2%;top:30%;width:3.2%;height:13%;background:#2a2d35;border-radius:0 6px 6px 0}
 .device.sm{width:min(100%,250px)}
+/* the square 1.8" Pixel Pal: a tall rounded rectangle (its picture is 466x566) */
+:root[data-dev=sq] .device:not(.round-only){aspect-ratio:466/566;border-radius:11%/9%;padding:4.5%;
+  background:linear-gradient(150deg,#4a4f5c,#16181d 62%)}
+:root[data-dev=sq] .device:not(.round-only) img{border-radius:7%/5.6%}
+:root[data-dev=sq] .device:not(.round-only)::after{top:24%}
+:root[data-dev=sq] .device.round-only::before{content:"Same on square";position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);z-index:1;
+  font:800 12px/1 Nunito,system-ui,sans-serif;background:var(--panel);color:var(--mute);border:2px solid var(--line);border-radius:999px;padding:4px 9px;white-space:nowrap}
+:root[data-dev=sq] [data-r],:root:not([data-dev=sq]) [data-s]{display:none}
+/* device switch */
+.devpick{margin:22px 0 0;padding:14px 16px;border-radius:18px;background:var(--panel);border:2px solid var(--line);max-width:460px}
+.devpick p{margin:0 0 8px;font-weight:800}
+.devpick .seg{display:flex;gap:8px;flex-wrap:wrap}
+.devpick button{flex:1 1 150px;display:flex;align-items:center;gap:10px;font:800 15px Nunito,system-ui,sans-serif;padding:10px 14px;min-height:48px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.devpick button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.devpick button:focus-visible{outline:3px solid var(--hyg);outline-offset:2px}
+.devpick i{flex:none;width:22px;height:22px;border:3px solid currentColor;border-radius:50%}
+.devpick i.sq{width:19px;height:24px;border-radius:5px}
 .hero .device{margin-bottom:clamp(-60px,-6vw,-20px)}
 
 /* labelled hero screenshot */
@@ -117,6 +134,7 @@ ol.steps li::before{content:counter(s);font:700 20px/40px "Pixelify Sans",monosp
 .filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .game .shots{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
 .game .shots img{border-radius:50%;background:#000;border:5px solid #1c1e24;aspect-ratio:1;object-fit:cover}
+.game .shots img.sqimg{aspect-ratio:466/566;border-radius:12%/10%;object-fit:contain}
 .game h3{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
 .game h3 small{font:800 12px Nunito,system-ui,sans-serif;padding:3px 9px;border-radius:999px;background:var(--soft);white-space:nowrap}
 .game .page{font-size:13px;color:var(--mute);margin:0 0 6px}
@@ -160,11 +178,18 @@ th{font-family:"Pixelify Sans",monospace;font-size:17px}
   <div class="wrap">
     <div>
       <h1>Pixel Pal Trainer Academy</h1>
-      <p class="lead">Your Pixel Pal is a tiny round computer with a real Pokémon living inside. It gets hungry, sleepy, dirty and bored, just like a real pet. Look after it, play games with it, and it grows up, evolves and battles. This guide shows you how, with pictures taken straight from the device.</p>
+      <p class="lead">Your Pixel Pal is a tiny <span data-r>round</span><span data-s>square</span> computer with a real Pokémon living inside. It gets hungry, sleepy, dirty and bored, just like a real pet. Look after it, play games with it, and it grows up, evolves and battles. This guide shows you how, with pictures taken straight from the device.</p>
       <div class="chips"><span class="chip">Feed it</span><span class="chip">Play 20 games</span><span class="chip">Catch &amp; battle</span><span class="chip">Watch it evolve</span></div>
+      <div class="devpick" role="group" aria-labelledby="devq">
+        <p id="devq">Which Pixel Pal do you have?</p>
+        <div class="seg">
+          <button type="button" data-dev="round" aria-pressed="true"><i aria-hidden="true"></i>Round screen (1.75)</button>
+          <button type="button" data-dev="sq" aria-pressed="false"><i class="sq" aria-hidden="true"></i>Square screen (1.8)</button>
+        </div>
+      </div>
     </div>
     <div class="callouts">
-      <div class="device"><img src="img/home.png" alt="The Pixel Pal home screen: Inkay at level 3 in a sunny meadow, four coloured meters on the edges and four big buttons at the bottom"></div>
+      <div class="device"><img src="img/home.png" alt="The Pixel Pal home screen: Inkay at level 3 in a sunny meadow, four coloured meters on the edges and four big buttons at the bottom" data-sq-alt="The square Pixel Pal home screen: Squirtle at level 2 on a beach at night, the clock, name and battery in the top strip, four coloured bars down the sides, four big buttons and the level bar at the bottom"></div>
       <span class="tag" style="left:4%;top:46%">Meters</span>
       <span class="tag" style="left:42%;top:66%">Buttons</span>
       <span class="tag" style="right:-1%;top:26%">PWR</span>
@@ -186,25 +211,26 @@ th{font-family:"Pixelify Sans",monospace;font-size:17px}
         <li><span>Press the <b>PWR</b> button on the side to wake the screen. The screen goes dark by itself after 5 minutes to save battery. Press PWR again to wake it.</span></li>
         <li><span>Brand new? You pick your first partner: <b>Bulbasaur</b>, <b>Charmander</b> or <b>Squirtle</b>.</span></li>
         <li><span>Later Pokémon start as an <b>egg</b>. Tap the egg 3 times (or wait) and it hatches.</span></li>
-        <li><span>Look at the four meters around the edge. Any meter that is low tells you what your Pokémon needs.</span></li>
+        <li><span>Look at the four meters <span data-r>around the edge</span><span data-s>down the left and right sides</span>. Any meter that is low tells you what your Pokémon needs.</span></li>
         <li><span>Check in a few times a day. Your Pokémon keeps living even when the screen is off.</span></li>
       </ol>
       <div class="tip"><b>Pro tip</b>Charge it with the USB cable when the battery number at the top gets low. A full battery lasts much longer with the screen off.</div>
     </div>
-    <div class="device"><img src="img/petting.png" alt="Inkay happy in a sunny meadow" loading="lazy"></div>
+    <div class="device"><img src="img/petting.png" data-sq-alt="Squirtle happy on a beach at night, with the four care bars down the sides" alt="Inkay happy in a sunny meadow" loading="lazy"></div>
   </div>
 </section>
 
 <section class="band green" id="meters">
   <div class="wrap">
     <h2>The 4 meters</h2>
-    <p class="lead">The coloured arcs on the edge of the screen are your Pokémon's needs. A full arc means happy. When a label turns <b>red</b>, it needs you now.</p>
+    <p class="lead"><span data-r>The coloured arcs on the edge of the screen are your Pokémon's needs. A full arc means happy.</span><span data-s>The coloured bars down the left and right sides of the screen are your Pokémon's needs. A full bar means happy.</span> When a label turns <b>red</b>, it needs you now.</p>
     <div class="meters">
       <div class="meter" style="--c:var(--food)"><h3><i></i>FOOD</h3><p>Hunger. Goes down over time. Fill it with berries from the food button.</p></div>
       <div class="meter" style="--c:var(--joy)"><h3><i></i>JOY</h3><p>Happiness. Fill it by playing games, petting and cuddling.</p></div>
       <div class="meter" style="--c:var(--ene)"><h3><i></i>ENE</h3><p>Energy. Games use it up. Sleep (light off) fills it again.</p></div>
       <div class="meter" style="--c:var(--hyg)"><h3><i></i>HYG</h3><p>Cleanness. Poops make it drop. A bath cleans everything.</p></div>
     </div>
+    <div class="tip" data-s style="color:var(--ink)"><b>Square screen extras</b>Your square Pixel Pal has two info strips on every page. The <b>top strip</b> shows the clock, your Pokémon's name and the battery. The <b>bottom strip</b> is the <b>level bar</b>: it says how many minutes until the next level, and the green bar fills up as your Pokémon grows.</div>
     <div class="warn" style="color:var(--ink)"><b>Watch out!</b>If a meter gets almost empty, that is a <b>slip-up</b>. Every slip-up makes evolution one level later. If <b>all four</b> meters are empty for an hour, your Pokémon feels abandoned and runs away.</div>
   </div>
 </section>
@@ -215,34 +241,34 @@ th{font-family:"Pixelify Sans",monospace;font-size:17px}
     <p class="lead">From left to right along the bottom: <b>Food</b>, <b>Play</b>, <b>Light</b> and <b>Bath</b>.</p>
     <div class="grid">
       <article class="card">
-        <div class="device"><img src="img/food-menu.png" alt="The food menu open with red, blue and green berries and a pink candy" loading="lazy"></div>
+        <div class="device"><img src="img/food-menu.png" data-sq-alt="The food menu open over the beach: red, blue and green berries and a pink candy" alt="The food menu open with red, blue and green berries and a pink candy" loading="lazy"></div>
         <h3>Food (red apple)</h3>
         <p>Tap it, then tap a berry. Each berry fills FOOD. Every Pokémon has one <b>favourite berry</b> that also gives extra JOY. Try all three to find it.</p>
         <p>The pink <b>candy</b> is a treat: lots of JOY, but it adds weight. Too much makes your Pokémon slow. Keep candy for special days.</p>
       </article>
       <article class="card">
-        <div class="device"><img src="img/eating.png" alt="Inkay eating, saying Yum yum, with a poop on the grass" loading="lazy"></div>
+        <div class="device"><img src="img/eating.png" data-sq-alt="Squirtle happy on the beach with two brown poops on the sand on the left" alt="Inkay eating, saying Yum yum, with a poop on the grass" loading="lazy"></div>
         <h3>Yum yum, and then…</h3>
         <p>After eating, your Pokémon sometimes leaves a <b>poop</b> on the grass (see the brown swirl on the left). Poops make HYG go down, so clean them up with a bath.</p>
       </article>
       <article class="card">
-        <div class="device"><img src="img/play-menu.png" alt="The PLAY menu with LEFT / RIGHT, BALL DEF, REACTION SPE and BAG ATK" loading="lazy"></div>
+        <div class="device"><img src="img/play-menu.png" data-sq-alt="The PLAY menu: LEFT / RIGHT, BALL DEF, REACTION SPE and BAG ATK, with PREV and NEXT" alt="The PLAY menu with LEFT / RIGHT, BALL DEF, REACTION SPE and BAG ATK" loading="lazy"></div>
         <h3>Play (Poké Ball)</h3>
         <p>Opens the list of <b>20 minigames</b> on 6 pages. Use NEXT and PREV to flip pages. Games give JOY and make your Pokémon stronger, but they use energy.</p>
       </article>
       <article class="card">
-        <div class="device"><img src="img/sleeping.png" alt="Night scene, the pet asleep with Zzz, moon in the sky" loading="lazy"></div>
+        <div class="device"><img src="img/sleeping.png" data-sq-alt="Night scene: Squirtle asleep with Zzz, the moon in the sky" alt="Night scene, the pet asleep with Zzz, moon in the sky" loading="lazy"></div>
         <h3>Light (moon)</h3>
         <p>Switches the light off so your Pokémon sleeps. Sleep fills ENE quickly, and other meters drop much more slowly. Tap the moon again to wake it up.</p>
         <p>A sleeping Pokémon cannot play games or evolve.</p>
       </article>
       <article class="card">
-        <div class="device"><img src="img/bath.png" alt="Bubbles floating around Inkay, saying Splish splash" loading="lazy"></div>
+        <div class="device"><img src="img/bath.png" data-sq-alt="Bubbles all over Squirtle, saying Splish splash!" alt="Bubbles floating around Inkay, saying Splish splash" loading="lazy"></div>
         <h3>Bath (bubbles)</h3>
         <p>Splish splash! Bubbles wash your Pokémon and the poops disappear. HYG goes back up.</p>
       </article>
       <article class="card">
-        <div class="device"><img src="img/cuddle.png" alt="A cuddle: a red heart above Inkay, which says It likes it!" loading="lazy"></div>
+        <div class="device"><img src="img/cuddle.png" data-sq-alt="A cuddle: a red heart above Squirtle, which says It likes it!" alt="A cuddle: a red heart above Inkay, which says It likes it!" loading="lazy"></div>
         <h3>Pet and cuddle</h3>
         <p><b>Tap</b> your Pokémon to pet it: a little JOY. <b>Hold</b> your finger still on it for about 1 second for a <b>cuddle</b>: more JOY, more friendship, and you hear its cry.</p>
       </article>
@@ -311,9 +337,9 @@ th{font-family:"Pixelify Sans",monospace;font-size:17px}
     <h2>Battles and catching</h2>
     <p class="lead">Swipe <b>left</b> from home to find wild Pokémon and gyms. Battles are turn by turn: pick a move and watch what happens.</p>
     <div class="grid">
-      <article class="card"><div class="device sm"><img src="img/wild.png" alt="WILD page with the region Kalos, level range and a green START button" loading="lazy"></div><h3>Wild Pokémon</h3><p>Tap the region name to choose where to explore. Tap <b>START</b>, pick who fights, and a wild Pokémon appears.</p><p>Open <b>BAG</b> in battle to throw a <b>Poké Ball</b>. It works best when the wild Pokémon is weak. A caught Pokémon joins your team and your Pokédex!</p></article>
-      <article class="card" id="battlecard"><div class="device sm"><img src="img/battle.png" alt="A wild battle in progress" loading="lazy"></div><h3>In a battle</h3><p>Both Pokémon and their health bars are at the top. Tap one of your <b>moves</b> to attack. Some moves are <b>super effective</b> against some types (water beats fire!). Tap the bottom of the screen for the BAG.</p></article>
-      <article class="card"><div class="device sm"><img src="img/battle-bag.png" alt="Battle BAG with SWITCH, RUN, POKE BALL x4 and POTION x3" loading="lazy"></div><h3>The BAG</h3><p><b>SWITCH</b> another team member in, <b>RUN</b> away, throw a <b>POKE BALL</b> or use a <b>POTION</b> to heal. Running away does not always work if the wild Pokémon is stronger than yours.</p></article>
+      <article class="card"><div class="device sm"><img src="img/wild.png" data-sq-alt="WILD page at night: region Kanto, level 1 to 7 and a green START button" alt="WILD page with the region Kalos, level range and a green START button" loading="lazy"></div><h3>Wild Pokémon</h3><p>Tap the region name to choose where to explore. Tap <b>START</b>, pick who fights, and a wild Pokémon appears.</p><p>Open <b>BAG</b> in battle to throw a <b>Poké Ball</b>. It works best when the wild Pokémon is weak. A caught Pokémon joins your team and your Pokédex!</p></article>
+      <article class="card" id="battlecard"><div class="device sm"><img src="img/battle.png" data-sq-alt="A wild battle: Squirtle against a wild Tentacool, both with full health bars, and the TACKLE move" alt="A wild battle in progress" loading="lazy"></div><h3>In a battle</h3><p>Both Pokémon and their health bars are at the top. Tap one of your <b>moves</b> to attack. Some moves are <b>super effective</b> against some types (water beats fire!). Tap the bottom of the screen for the BAG.</p></article>
+      <article class="card"><div class="device sm"><img src="img/battle-bag.png" data-sq-alt="Battle BAG with SWITCH, RUN, POKE BALL x4 and POTION x3" alt="Battle BAG with SWITCH, RUN, POKE BALL x4 and POTION x3" loading="lazy"></div><h3>The BAG</h3><p><b>SWITCH</b> another team member in, <b>RUN</b> away, throw a <b>POKE BALL</b> or use a <b>POTION</b> to heal. Running away does not always work if the wild Pokémon is stronger than yours.</p></article>
       <article class="card"><div class="device sm"><img src="img/gyms.png" alt="Kanto gyms list: BROCK open, MISTY and LT SURGE locked" loading="lazy"></div><h3>Gyms and badges</h3><p>Beat the gym leaders one by one to win <b>badges</b>. The next leader unlocks when you beat the one before. After 8 badges come the Elite Four and the Champion. Each win also gives you an item.</p></article>
       <article class="card"><div class="device sm"><img src="img/trainer.png" alt="Trainer card with eight pastel badge bubbles waiting to be won" loading="lazy"></div><h3>Trainer card</h3><p>Swipe <b>right twice</b> from home. Your badges show up here in colour once you win them.</p></article>
       <article class="card"><div class="device sm"><img src="img/dex.png" alt="Pokédex region list from Kanto to Paldea" loading="lazy"></div><h3>Pokédex</h3><p>Every Pokémon you raise or catch is saved here. There are 1025 to find! Tap a region to see its Pokémon.</p></article>
@@ -356,7 +382,7 @@ th{font-family:"Pixelify Sans",monospace;font-size:17px}
     <div class="grid">
       <article class="card"><div class="device sm"><img src="img/settings-time.png" alt="SET TIME page with hour and minute buttons, volume, brightness and language" loading="lazy"></div><h3>Time, sound, light</h3><p>Set the clock with the + and − buttons and tap OK. The bottom row changes <b>volume</b>, screen <b>brightness</b> and <b>language</b>.</p></article>
       <article class="card"><div class="device sm"><img src="img/settings-game.png" alt="GAME page with minutes per level, farewell level and RESET GAME" loading="lazy"></div><h3>Game</h3><p>How fast your Pokémon grows. Best left as it is.</p><div class="warn"><b>Never</b>tap <b>RESET GAME</b>. It erases everything: your Pokémon, badges and Pokédex.</div></article>
-      <article class="card"><div class="device sm"><img src="img/settings-display.png" alt="DISPLAY page: TOUCH WAKE NO and SLEEP AFTER 5 MIN" loading="lazy"></div><h3>Display</h3><p>How long until the screen goes dark by itself, and whether a touch can wake it. Right now a touch does not wake it, so use the PWR button.</p></article>
+      <article class="card"><div class="device sm"><img src="img/settings-display.png" alt="DISPLAY page: TOUCH WAKE NO, SLEEP AFTER 5 MIN and TOUCH CALIBRATION" loading="lazy"></div><h3>Display</h3><p>How long until the screen goes dark by itself, and whether a touch can wake it. Right now a touch does not wake it, so use the PWR button.</p><p><b>TOUCH CALIBRATION</b>: if taps seem to land in the wrong place, tap it, then tap <b>START</b>. Touch the very centre of each of the 9 red crosses with a fingertip and lift, then test: a grey dot shows where a touch landed before, a green dot where it lands now. Tap <b>SAVE</b> if the green dots are on target, or <b>REDO</b> to try again.</p></article>
     </div>
     <div class="tip"><b>PWR button</b>A short press turns the screen off or on. <b>Holding</b> it saves your game and switches the device off completely. Hold it again to switch back on.</div>
   </div>
@@ -375,12 +401,34 @@ th{font-family:"Pixelify Sans",monospace;font-size:17px}
   <div class="wrap">
     <h2 style="font-size:28px;color:var(--ink)">For parents</h2>
     <p>The device saves by itself. Holding PWR also saves before switching off. Settings that can lose progress: <b>RESET GAME</b> on the GAME settings page, and the 3-second hold on the pet (release, which asks first). Neither needs internet, and the device does not connect to the internet.</p>
-    <p>Screenshots were taken from a real Pixel Pal running firmware 1.24-full41. Pokémon names and characters are © Nintendo, Creatures and Game Freak. This is an unofficial fan guide, not affiliated with them. Sprites come from the PMD SpriteCollab project (CC BY-NC).</p>
+    <p>Screenshots were taken from real Pixel Pals: the round one running firmware 1.24-full41 (Display page: 1.24-full42h) and the square one running 1.24-full42f and 1.24-full42g. Pokémon names and characters are © Nintendo, Creatures and Game Freak. This is an unofficial fan guide, not affiliated with them. Sprites come from the PMD SpriteCollab project (CC BY-NC).</p>
   </div>
 </footer>
 
 <script>
 {
+/* ---------- round or square Pixel Pal ---------- */
+// screens captured on the square (1.8) Pixel Pal; any other picture stays round,
+// labelled "Same on square"
+const SQ=new Set(['bath','battle','battle-bag','card-battle','card-medals','card-profile','card-progress','card-today','cuddle','dex','dex-grid','eating','food-menu','game-arrow','game-arrow-rules','game-bag','game-bag-rules','game-ball','game-ball-rules','game-berry','game-berry-rules','game-cake','game-cake-rules','game-coin','game-coin-rules','game-dust','game-dust-rules','game-flags','game-flags-rules','game-gauge','game-gauge-rules','game-hideseek','game-hideseek-rules','game-leftright','game-leftright-rules','game-matching','game-matching-rules','game-milk','game-milk-rules','game-platform','game-platform-rules','game-quiz','game-quiz-rules','game-reaction','game-reaction-rules','game-rhythm','game-rhythm-rules','game-ufo','game-ufo-rules','game-walk','game-walk-rules','game-wash','game-wash-rules','gyms','home','hub','petting','play-menu','settings-display','settings-game','settings-time','sleeping','team','trainer','wild']);
+let devKind='round';
+try{if(localStorage.getItem('pixelpal-device')==='sq')devKind='sq';}catch(e){}
+{const q=new URLSearchParams(location.search).get('device');if(q==='square'||q==='sq')devKind='sq';else if(q==='round')devKind='round';}
+function pic(n){return 'img/'+(devKind==='sq'&&SQ.has(n)?'sq/':'')+n+'.png';}
+function applyDev(){
+  const devImgs=[...document.querySelectorAll('.device img,.game .shots img')].filter(im=>im.id!=='simimg');
+  for(const im of devImgs)if(!im.dataset.n){im.dataset.n=im.getAttribute('src').replace(/^img\//,'').replace(/\.png$/,'');im.dataset.rAlt=im.alt;}
+  document.documentElement.dataset.dev=devKind;
+  for(const b of document.querySelectorAll('.devpick button'))b.setAttribute('aria-pressed',b.dataset.dev===devKind);
+  for(const im of devImgs){const n=im.dataset.n,has=SQ.has(n);
+    im.src=pic(n);const box=im.closest('.device');
+    if(box)box.classList.toggle('round-only',devKind==='sq'&&!has);else im.classList.toggle('sqimg',devKind==='sq'&&has);
+    im.alt=devKind==='sq'&&has&&im.dataset.sqAlt?im.dataset.sqAlt:im.dataset.rAlt;}
+  const sd=document.getElementById('simdev');sd.classList.toggle('round-only',false);
+}
+for(const b of document.querySelectorAll('.devpick button'))b.onclick=()=>{devKind=b.dataset.dev;try{localStorage.setItem('pixelpal-device',devKind);}catch(e){}applyDev();if(typeof show==='function')show();};
+applyDev();
+
 /* ---------- swipe simulator ---------- */
 const row=[
  {id:'trainer',img:'trainer',name:'TRAINER',t:'Your trainer card and badges. Swipe left to go back toward home.'},
@@ -398,7 +446,7 @@ function show(){
   if(mode==='row'){const r=row[i];s=[r.img,r.name,r.t];}
   else if(mode==='card')s=cards[i];else s=sets[i];
   img.style.opacity=0;
-  setTimeout(()=>{img.src='img/'+s[0]+'.png';img.alt=s[1]+' screen';img.style.opacity=1;},120);
+  setTimeout(()=>{img.src=pic(s[0]);img.alt=s[1]+' screen';img.style.opacity=1;},120);
   nm.textContent=s[1];tx.textContent=s[2];
   map.innerHTML=row.map((r,k)=>'<span class="'+(mode==='row'&&k===i?'on':'')+'">'+r.name+'</span>').join('');
 }
@@ -448,6 +496,7 @@ const games=[
 const labels={'train!':'Training',train:'Training',quick:'Quick reflex',brain:'Brain',care:'Care',adv:'Adventure'};
 const grid=document.getElementById('gamegrid');
 grid.innerHTML=games.map(g=>'<article class="card game" data-k="'+g[3].replace('!','')+'"><div class="shots"><img src="img/game-'+g[0].toLowerCase()+'-rules.png" alt="'+g[1]+(g[3]==='train!'?' start screen':' rules page')+'" loading="lazy"><img src="img/game-'+g[0].toLowerCase()+'.png" alt="'+g[1]+' being played" loading="lazy"></div><h3>'+g[1]+' <small>'+labels[g[3]]+'</small></h3><p class="page">Play menu, page '+g[2]+'</p><p>'+g[4]+'</p></article>').join('');
+applyDev();
 for(const b of document.querySelectorAll('.filters button'))b.onclick=()=>{
   for(const o of document.querySelectorAll('.filters button'))o.setAttribute('aria-pressed',o===b);
   const f=b.dataset.f;for(const c of grid.children)c.hidden=!(f==='all'||c.dataset.k===f);};
