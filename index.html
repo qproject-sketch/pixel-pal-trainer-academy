@@ -317,7 +317,7 @@ th{font-family:"Pixelify Sans",monospace;font-size:17px}
 <section class="band" id="games" style="background:var(--soft)">
   <div class="wrap">
     <h2>The 20 minigames</h2>
-    <p class="lead">Tap the <b>Play</b> button, pick a game, read the rules page, then tap <b>START</b>. Every game costs a little energy (ENE), so if your Pokémon is tired, let it sleep first. Winning gives JOY, and the training games make it stronger for battles.</p>
+    <p class="lead">Tap the <b>Play</b> button, pick a game, read the rules page, then tap <b>START</b>. Every game costs a little energy (ENE), so if your Pokémon is tired, let it sleep first. Winning gives JOY, and the training games make it stronger for battles. Every game also gives up to <b>3 stars</b>, and stars are <a href="#starpower">star power</a>.</p>
     <p>The rules page shows what a game costs and what you can win. Some games have an <b>EASY</b> button above START: tap it to switch to NORMAL or HARD. <b>BACK</b> at the top always takes you out.</p>
     <div class="filters" role="group" aria-label="Show games">
       <button id="f-all" aria-pressed="true" data-f="all">All 20</button>
@@ -328,6 +328,16 @@ th{font-family:"Pixelify Sans",monospace;font-size:17px}
       <button id="f-adv" aria-pressed="false" data-f="adv">Adventure</button>
     </div>
     <div class="grid" id="gamegrid"></div>
+    <h3 id="starpower" style="margin-top:28px">⭐ Star power</h3>
+    <p>When a game ends you get 0 to 3 stars. The white card under the result shows what your stars did. Each game trains one battle stat: quick games train <b>SPE</b> (speed), timing and power games train <b>ATK</b> (attack), and thinking games train <b>DEF</b> (defence). Each game card above says which.</p>
+    <div class="grid">
+      <article class="card"><div class="device sm"><img src="img/star-record.png" alt="PLATFORMER result: 3 stars, 68 / 20 and a card saying NEW RECORD! MAX FOR TODAY" data-sq-alt="PLATFORMER result: 3 stars, 68 / 20 and a card saying NEW RECORD! SPE +12" loading="lazy"></div><h3>New record</h3><p>Beat your own best score in a game and your stars count <b>double</b>. The card says <b>NEW RECORD!</b></p></article>
+      <article class="card"><div class="device sm"><img src="img/star-menu.png" alt="PLAY menu page 5 with a gold star on WALK" data-sq-alt="PLAY menu page 3 with a gold star on DUST CLEANING" loading="lazy"></div><h3>Game of the day</h3><p>One game has a <b>gold star</b> in the Play menu. Play it today for <b>extra</b> stars. Tomorrow a different game gets the star.</p></article>
+      <article class="card"><div class="device sm"><img src="img/star-today.png" alt="WALK result: no stars, a card saying GAME OF THE DAY x2 and TRY FOR A STAR!" data-sq-alt="MILK result: no stars and a card saying TRY FOR A STAR!" loading="lazy"></div><h3>Try again!</h3><p>No stars this time? The card says <b>TRY FOR A STAR!</b> Playing again is free practice.</p></article>
+      <article class="card"><div class="device sm"><img src="img/star-slip.png" alt="MILK result: 3 stars and a card saying SLIP-UP ERASED! ATK +5" data-sq-alt="MILK result: 3 stars and a card saying SLIP-UP ERASED! MAX FOR TODAY" loading="lazy"></div><h3>Erase a slip-up</h3><p>Get <b>3 stars</b> in <b>3 different games</b> and one slip-up disappears, so evolution can come sooner. The card says <b>SLIP-UP ERASED!</b></p></article>
+      <article class="card"><div class="device sm"><img src="img/star-grow.png" alt="DUST CLEANING result: 3 stars and a card saying GROW +6" data-sq-alt="DUST CLEANING result: 3 stars and a card saying GAME OF THE DAY x2, GROW +12" loading="lazy"></div><h3>Grow a little</h3><p>If a grown-up switches on <b>GAMES ADD GROWTH</b> in Settings, stars also help your Pokémon grow, up to 20 minutes a day. The card says <b>GROW</b>.</p></article>
+    </div>
+    <div class="tip"><b>Fair play</b>Stars can only train a stat up to <b>30 points a day</b>. When the card says <b>MAX FOR TODAY</b>, your Pokémon has trained enough. Records and slip-up erasing still count, so try a different game or come back tomorrow!</div>
     <div class="tip"><b>Pro tip</b>Page 6 has <b>PEER GAMES</b>: play against a brother, sister or friend who has their own Pixel Pal nearby. Both of you open Peer Games at the same time.</div>
   </div>
 </section>
@@ -381,7 +391,7 @@ th{font-family:"Pixelify Sans",monospace;font-size:17px}
     <p class="lead">Swipe <b>down</b> on the home screen. Swipe sideways for the other two pages, and swipe <b>up</b> to leave.</p>
     <div class="grid">
       <article class="card"><div class="device sm"><img src="img/settings-time.png" alt="SET TIME page with hour and minute buttons, volume, brightness and language" loading="lazy"></div><h3>Time, sound, light</h3><p>Set the clock with the + and − buttons and tap OK. The bottom row changes <b>volume</b>, screen <b>brightness</b> and <b>language</b>.</p></article>
-      <article class="card"><div class="device sm"><img src="img/settings-game.png" alt="GAME page with minutes per level, farewell level and RESET GAME" loading="lazy"></div><h3>Game</h3><p>How fast your Pokémon grows. Best left as it is.</p><div class="warn"><b>Never</b>tap <b>RESET GAME</b>. It erases everything: your Pokémon, badges and Pokédex.</div></article>
+      <article class="card"><div class="device sm"><img src="img/settings-game.png" alt="GAME page with minutes per level, farewell level, eggs, GAMES ADD GROWTH and RESET GAME" loading="lazy"></div><h3>Game</h3><p>How fast your Pokémon grows. Best left as it is.</p><p><b>GAMES ADD GROWTH</b> (starts at NO): tap it to YES and minigame stars also help your Pokémon grow a little, up to 20 minutes a day. Ask a grown-up first: growing faster means your Pokémon reaches its goodbye sooner, so it stops helping two levels before then.</p><div class="warn"><b>Never</b>tap <b>RESET GAME</b>. It erases everything: your Pokémon, badges and Pokédex.</div></article>
       <article class="card"><div class="device sm"><img src="img/settings-display.png" alt="DISPLAY page: TOUCH WAKE NO, SLEEP AFTER 5 MIN and TOUCH CALIBRATION" loading="lazy"></div><h3>Display</h3><p>How long until the screen goes dark by itself, and whether a touch can wake it. Right now a touch does not wake it, so use the PWR button.</p><p><b>TOUCH CALIBRATION</b>: if taps seem to land in the wrong place, tap it, then tap <b>START</b>. Touch the very centre of each of the 9 red crosses with a fingertip and lift, then test: a grey dot shows where a touch landed before, a green dot where it lands now. Tap <b>SAVE</b> if the green dots are on target, or <b>REDO</b> to try again.</p></article>
     </div>
     <div class="tip"><b>PWR button</b>A short press turns the screen off or on. <b>Holding</b> it saves your game and switches the device off completely. Hold it again to switch back on.</div>
@@ -401,7 +411,7 @@ th{font-family:"Pixelify Sans",monospace;font-size:17px}
   <div class="wrap">
     <h2 style="font-size:28px;color:var(--ink)">For parents</h2>
     <p>The device saves by itself. Holding PWR also saves before switching off. Settings that can lose progress: <b>RESET GAME</b> on the GAME settings page, and the 3-second hold on the pet (release, which asks first). Neither needs internet, and the device does not connect to the internet.</p>
-    <p>Screenshots were taken from real Pixel Pals: the round one running firmware 1.24-full41 (Display page: 1.24-full42h) and the square one running 1.24-full42f and 1.24-full42g. Pokémon names and characters are © Nintendo, Creatures and Game Freak. This is an unofficial fan guide, not affiliated with them. Sprites come from the PMD SpriteCollab project (CC BY-NC).</p>
+    <p>Screenshots were taken from real Pixel Pals: the round one running firmware 1.24-full41 (Display page: 1.24-full42h; Game page and star power: 1.24-full43) and the square one running 1.24-full42f and 1.24-full42g (Game page and star power: 1.24-full43). Pokémon names and characters are © Nintendo, Creatures and Game Freak. This is an unofficial fan guide, not affiliated with them. Sprites come from the PMD SpriteCollab project (CC BY-NC).</p>
   </div>
 </footer>
 
@@ -410,7 +420,7 @@ th{font-family:"Pixelify Sans",monospace;font-size:17px}
 /* ---------- round or square Pixel Pal ---------- */
 // screens captured on the square (1.8) Pixel Pal; any other picture stays round,
 // labelled "Same on square"
-const SQ=new Set(['bath','battle','battle-bag','card-battle','card-medals','card-profile','card-progress','card-today','cuddle','dex','dex-grid','eating','food-menu','game-arrow','game-arrow-rules','game-bag','game-bag-rules','game-ball','game-ball-rules','game-berry','game-berry-rules','game-cake','game-cake-rules','game-coin','game-coin-rules','game-dust','game-dust-rules','game-flags','game-flags-rules','game-gauge','game-gauge-rules','game-hideseek','game-hideseek-rules','game-leftright','game-leftright-rules','game-matching','game-matching-rules','game-milk','game-milk-rules','game-platform','game-platform-rules','game-quiz','game-quiz-rules','game-reaction','game-reaction-rules','game-rhythm','game-rhythm-rules','game-ufo','game-ufo-rules','game-walk','game-walk-rules','game-wash','game-wash-rules','gyms','home','hub','petting','play-menu','settings-display','settings-game','settings-time','sleeping','team','trainer','wild']);
+const SQ=new Set(['star-record','star-slip','star-today','star-menu','star-grow','bath','battle','battle-bag','card-battle','card-medals','card-profile','card-progress','card-today','cuddle','dex','dex-grid','eating','food-menu','game-arrow','game-arrow-rules','game-bag','game-bag-rules','game-ball','game-ball-rules','game-berry','game-berry-rules','game-cake','game-cake-rules','game-coin','game-coin-rules','game-dust','game-dust-rules','game-flags','game-flags-rules','game-gauge','game-gauge-rules','game-hideseek','game-hideseek-rules','game-leftright','game-leftright-rules','game-matching','game-matching-rules','game-milk','game-milk-rules','game-platform','game-platform-rules','game-quiz','game-quiz-rules','game-reaction','game-reaction-rules','game-rhythm','game-rhythm-rules','game-ufo','game-ufo-rules','game-walk','game-walk-rules','game-wash','game-wash-rules','gyms','home','hub','petting','play-menu','settings-display','settings-game','settings-time','sleeping','team','trainer','wild']);
 let devKind='round';
 try{if(localStorage.getItem('pixelpal-device')==='sq')devKind='sq';}catch(e){}
 {const q=new URLSearchParams(location.search).get('device');if(q==='square'||q==='sq')devKind='sq';else if(q==='round')devKind='round';}
@@ -438,7 +448,7 @@ const row=[
  {id:'gyms',img:'gyms',name:'GYMS',t:'Gym leaders to battle for badges. Beat them in order.'},
  {id:'dex',img:'dex',name:'POKÉDEX',t:'Every Pokémon you have raised or caught, region by region.'}];
 const cards=[['card-profile','CARD 1/5: PROFILE','Streak, bond, favourite berry and personality.'],['card-battle','CARD 2/5: BATTLE','Attack, defence, speed and weight.'],['card-medals','CARD 3/5: MEDALS','8 medals to collect.'],['card-progress','CARD 4/5: PROGRESS','How close the next big moment is.'],['card-today','CARD 5/5: TODAY','Today’s care checklist.']];
-const sets=[['settings-time','SETTINGS 1/3: TIME','Clock, volume, brightness and language. Swipe up to leave.'],['settings-game','SETTINGS 2/3: GAME','Growth speed. Never tap RESET GAME!'],['settings-display','SETTINGS 3/3: DISPLAY','When the screen sleeps and how it wakes.']];
+const sets=[['settings-time','SETTINGS 1/3: TIME','Clock, volume, brightness and language. Swipe up to leave.'],['settings-game','SETTINGS 2/3: GAME','Growth speed and GAMES ADD GROWTH. Never tap RESET GAME!'],['settings-display','SETTINGS 3/3: DISPLAY','When the screen sleeps and how it wakes.']];
 let mode='row',i=2;
 const img=document.getElementById('simimg'),nm=document.getElementById('simname'),tx=document.getElementById('simtext'),map=document.getElementById('simmap');
 function show(){
@@ -493,9 +503,10 @@ const games=[
  ['Walk','WALK',5,'adv','Walk around the paths and collect the yellow treasures. Slide your finger around the edge of the screen, or hold LEFT or RIGHT.'],
  ['Rhythm','RHYTHM LAB',5,'quick','Notes fall in three lanes above the A, B and OK buttons. Tap the right button just as its note reaches the line. 60 notes: try for a perfect score!'],
  ['Quiz','TYPES',5,'brain','A type is shown (like FIRE). Tap the attack type that is super effective against it. 20 seconds or 3 mistakes.']];
+const trains={LeftRight:'SPE',Ufo:'SPE',Arrow:'SPE',Dust:'SPE',Coin:'SPE',Platform:'SPE',Walk:'SPE',Gauge:'ATK',Milk:'ATK',Rhythm:'ATK',Berry:'ATK',Cake:'ATK',Matching:'DEF',Flags:'DEF',Quiz:'DEF',HideSeek:'DEF',Wash:'DEF'};
 const labels={'train!':'Training',train:'Training',quick:'Quick reflex',brain:'Brain',care:'Care',adv:'Adventure'};
 const grid=document.getElementById('gamegrid');
-grid.innerHTML=games.map(g=>'<article class="card game" data-k="'+g[3].replace('!','')+'"><div class="shots"><img src="img/game-'+g[0].toLowerCase()+'-rules.png" alt="'+g[1]+(g[3]==='train!'?' start screen':' rules page')+'" loading="lazy"><img src="img/game-'+g[0].toLowerCase()+'.png" alt="'+g[1]+' being played" loading="lazy"></div><h3>'+g[1]+' <small>'+labels[g[3]]+'</small></h3><p class="page">Play menu, page '+g[2]+'</p><p>'+g[4]+'</p></article>').join('');
+grid.innerHTML=games.map(g=>'<article class="card game" data-k="'+g[3].replace('!','')+'"><div class="shots"><img src="img/game-'+g[0].toLowerCase()+'-rules.png" alt="'+g[1]+(g[3]==='train!'?' start screen':' rules page')+'" loading="lazy"><img src="img/game-'+g[0].toLowerCase()+'.png" alt="'+g[1]+' being played" loading="lazy"></div><h3>'+g[1]+' <small>'+labels[g[3]]+'</small></h3><p class="page">Play menu, page '+g[2]+'</p><p>'+g[4]+'</p>'+(trains[g[0]]?'<p class="page">⭐ Stars train <b>'+trains[g[0]]+'</b></p>':'')+'</article>').join('');
 applyDev();
 for(const b of document.querySelectorAll('.filters button'))b.onclick=()=>{
   for(const o of document.querySelectorAll('.filters button'))o.setAttribute('aria-pressed',o===b);
@@ -509,6 +520,7 @@ const qs=[
  ['What happens if you hold your finger on your Pokémon for 3 whole seconds?',['It evolves','It gets a cuddle','The release question appears'],2,'1 second is a cuddle. 3 seconds asks about release, so choose No!'],
  ['Your Pokémon is too tired to play. What helps?',['More games','Let it sleep','Give it candy'],1,'Games use energy (ENE). Sleep fills it back up.'],
  ['What makes evolution come later?',['Slip-ups (a meter nearly empty)','Playing games','Petting'],0,'Every slip-up moves evolution one level later.'],
+ ['How can minigames erase a slip-up?',['Play the same game 3 times','Get 3 stars in 3 different games','Lose on purpose'],1,'3 stars in 3 different games erases one slip-up.'],
  ['Which page shows wild Pokémon to catch?',['Swipe right: TEAM','Swipe left: WILD','Swipe down: SETTINGS'],1,'Swipe left from home to reach WILD.'],
  ['Which button should you NEVER tap in settings?',['OK','RESET GAME','The language button'],1,'RESET GAME erases everything.']];
 const qb=document.getElementById('quizbox');let done=0,right=0;

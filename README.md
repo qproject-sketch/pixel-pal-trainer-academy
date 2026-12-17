@@ -17,8 +17,8 @@ choose it too: `index.html?device=square` or `index.html?device=round`.
 ## Notes
 
 - Screenshots were taken with the firmware's serial `SHOT` command (`tools/shot.py` in
-  the firmware workspace): round screens in `img/` on 1.24-full41 (`settings-display.png` on 1.24-full42h), square screens in
-  `img/sq/` on 1.24-full42f and 42g. A picture with no square version stays round in square mode,
+  the firmware workspace): round screens in `img/` on 1.24-full41 (`settings-display.png` on 1.24-full42h; `settings-game.png` and
+  `star-*.png` on 1.24-full43), square screens in `img/sq/` on 1.24-full42f and 42g (`settings-game.png` and `star-*.png` on 1.24-full43). A picture with no square version stays round in square mode,
   labelled "Same on square".
 - Fonts load from Google Fonts. Without internet, the page falls back to system fonts.
 - Pokémon names and characters are © Nintendo, Creatures and Game Freak. This is an
