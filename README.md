@@ -12,7 +12,7 @@ It is one static page: `index.html` plus the `img/` folder. There is no build st
 
 ## Notes
 
-- Screenshots were taken with firmware 1.24-full39's serial `SHOT` command
+- Screenshots were taken with firmware 1.24-full41's serial `SHOT` command
   (`tools/shot.py` in the firmware workspace).
 - Fonts load from Google Fonts. Without internet, the page falls back to system fonts.
 - Pokémon names and characters are © Nintendo, Creatures and Game Freak. This is an
